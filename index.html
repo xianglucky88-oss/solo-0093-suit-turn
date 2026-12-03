@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>换色盟约</title><link rel="stylesheet" href="./style.css"></head>
+<body><main><h1>换色盟约</h1>
+<form id="commit"><label>牌种 <input id="seed" type="number" min="0" max="4294967295" value="718" required></label><label>前半赢墩 <input id="early" type="number" min="0" max="3" value="1" required></label><label>后半赢墩 <input id="late" type="number" min="0" max="3" value="1" required></label><button id="preview" type="button">看起手牌</button><button>锁约开局</button></form>
+<section class="felt"><div id="play" hidden><div class="turn"><output id="trump"></output><output id="turn"></output></div><div id="table"></div><p id="wins"></p></div><div id="hand" aria-label="你的手牌"></div></section>
+<details><summary>计分与跟色</summary><p>三席各有六张。首张指定跟色，手上有该色就必须跟。主色压过首色，其余牌不能赢。上一墩赢家领下一墩，其赢牌颜色成为新主色。前后三墩分别结约。赢一墩得一分，猜中该半局目标加四分，否则每差一墩扣两分。</p></details>
+<section class="past"><h2>逐墩记录</h2><ol id="history"></ol><ul id="scores"></ul><button id="save">存回顾</button><label>读回顾 <input id="file" type="file" accept=".json"></label><div id="review" hidden><label>检视出牌 <input id="slider" type="range" min="0" value="0"></label><output id="cursor"></output> <button id="closeReview">关闭回顾</button></div><p role="alert" id="error"></p></section>
+</main><script type="module" src="./ui/app.js"></script></body></html>

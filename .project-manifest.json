@@ -1,0 +1,227 @@
+{
+  "name": "solo-0093-suit-turn",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "bot-contract",
+      "path": "domain/bot-contract.js"
+    },
+    {
+      "id": "bot-turn",
+      "path": "domain/bot-turn.js"
+    },
+    {
+      "id": "contract",
+      "path": "domain/contract.js"
+    },
+    {
+      "id": "deal",
+      "path": "domain/deal.js"
+    },
+    {
+      "id": "deck",
+      "path": "domain/deck.js"
+    },
+    {
+      "id": "hands",
+      "path": "domain/hands.js"
+    },
+    {
+      "id": "legal-cards",
+      "path": "domain/legal-cards.js"
+    },
+    {
+      "id": "public-view",
+      "path": "domain/public-view.js"
+    },
+    {
+      "id": "random",
+      "path": "domain/random.js"
+    },
+    {
+      "id": "ranking",
+      "path": "domain/ranking.js"
+    },
+    {
+      "id": "replay",
+      "path": "domain/replay.js"
+    },
+    {
+      "id": "scoring",
+      "path": "domain/scoring.js"
+    },
+    {
+      "id": "suits",
+      "path": "domain/suits.js"
+    },
+    {
+      "id": "summary",
+      "path": "domain/summary.js"
+    },
+    {
+      "id": "table-state",
+      "path": "domain/table-state.js"
+    },
+    {
+      "id": "tricks",
+      "path": "domain/tricks.js"
+    },
+    {
+      "id": "trump",
+      "path": "domain/trump.js"
+    },
+    {
+      "id": "turn",
+      "path": "domain/turn.js"
+    },
+    {
+      "id": "winner",
+      "path": "domain/winner.js"
+    },
+    {
+      "id": "app",
+      "path": "ui/app.js"
+    },
+    {
+      "id": "card-label",
+      "path": "ui/card-label.js"
+    },
+    {
+      "id": "commit",
+      "path": "ui/commit.js"
+    },
+    {
+      "id": "elements",
+      "path": "ui/elements.js"
+    },
+    {
+      "id": "finish-view",
+      "path": "ui/finish-view.js"
+    },
+    {
+      "id": "hand-view",
+      "path": "ui/hand-view.js"
+    },
+    {
+      "id": "ledger",
+      "path": "ui/ledger.js"
+    },
+    {
+      "id": "record-file",
+      "path": "ui/record-file.js"
+    },
+    {
+      "id": "review-control",
+      "path": "ui/review-control.js"
+    },
+    {
+      "id": "round",
+      "path": "ui/round.js"
+    },
+    {
+      "id": "table-view",
+      "path": "ui/table-view.js"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "deal",
+      "name": "同种发牌",
+      "entry": "ui/app.js",
+      "steps": [
+        "输入牌种并查看三席分牌",
+        "相同牌种得到同一手且每席六张"
+      ],
+      "success": "相同牌种得到同一手且每席六张",
+      "failure": "非法牌种和契约目标被拒绝",
+      "verification": "npm run demo",
+      "module_ids": [
+        "deck",
+        "random",
+        "deal",
+        "contract"
+      ]
+    },
+    {
+      "id": "follow",
+      "name": "合法跟色",
+      "entry": "ui/app.js",
+      "steps": [
+        "首攻一张花色后计算下一席合法牌",
+        "持有首门时只能跟色，余下由电脑合法推进"
+      ],
+      "success": "持有首门时只能跟色，余下由电脑合法推进",
+      "failure": "拒绝打不存在或不符跟色的牌",
+      "verification": "npm run demo",
+      "module_ids": [
+        "hands",
+        "legal-cards",
+        "tricks",
+        "bot-turn"
+      ]
+    },
+    {
+      "id": "trump",
+      "name": "赢牌换主",
+      "entry": "ui/app.js",
+      "steps": [
+        "完成含主色与首门的三张牌",
+        "赢家成为新首攻，赢牌花色成为主色"
+      ],
+      "success": "赢家成为新首攻，赢牌花色成为主色",
+      "failure": "无主色牌时从首门选赢家",
+      "verification": "npm run demo",
+      "module_ids": [
+        "winner",
+        "turn",
+        "trump",
+        "tricks"
+      ]
+    },
+    {
+      "id": "score",
+      "name": "两段结约",
+      "entry": "ui/app.js",
+      "steps": [
+        "完成六墩后分别结算每半局目标",
+        "生成总分和并列排名"
+      ],
+      "success": "生成总分和并列排名",
+      "failure": "未完成的手局保持未结约，电脑契约保持隐藏",
+      "verification": "npm run demo",
+      "module_ids": [
+        "summary",
+        "scoring",
+        "ranking",
+        "public-view"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "逐墩回顾",
+      "entry": "ui/app.js",
+      "steps": [
+        "载入种子、契约和出牌序列",
+        "重建历史状态并按帧展示"
+      ],
+      "success": "重建历史状态并按帧展示",
+      "failure": "非法出牌记录不被接受",
+      "verification": "npm run demo",
+      "module_ids": [
+        "replay",
+        "record-file",
+        "review-control",
+        "tricks"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "同种发牌",
+      "合法跟色",
+      "赢牌换主",
+      "两段结约",
+      "逐墩回顾"
+    ]
+  }
+}

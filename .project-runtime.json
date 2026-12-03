@@ -1,0 +1,32 @@
+{
+  "project_shape": "frontend",
+  "language": "JavaScript ES modules",
+  "source_extensions": [
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "workflow_checks": [
+    {
+      "workflow_id": "deal",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "follow",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "trump",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "score",
+      "command": "npm run demo"
+    },
+    {
+      "workflow_id": "review",
+      "command": "npm run demo"
+    }
+  ]
+}
