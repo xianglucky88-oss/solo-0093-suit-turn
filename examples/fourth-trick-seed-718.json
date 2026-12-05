@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "seed": 718,
+  "goals": [
+    1,
+    1
+  ],
+  "moves": [
+    "ember-3",
+    "ember-2",
+    "ember-6",
+    "leaf-6",
+    "leaf-2",
+    "leaf-1",
+    "ember-1",
+    "leaf-3",
+    "ember-5"
+  ]
+}

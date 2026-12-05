@@ -1,0 +1,39 @@
+{
+  "description": "合成的第四墩公开局面：6 份相容分牌；起手 ember-4 属于“每份暗牌看清都可保，但无公开共同应对”。",
+  "version": 1,
+  "target": 1,
+  "trump": "wave",
+  "ownHand": ["leaf-2", "leaf-5", "ember-4"],
+  "history": [
+    {
+      "cards": [
+        { "seat": 0, "card": { "id": "ember-6", "suit": "ember", "rank": 6 } },
+        { "seat": 1, "card": { "id": "wave-1", "suit": "wave", "rank": 1 } },
+        { "seat": 2, "card": { "id": "ember-1", "suit": "ember", "rank": 1 } }
+      ],
+      "winner": 1,
+      "trump": "wave",
+      "nextTrump": "wave"
+    },
+    {
+      "cards": [
+        { "seat": 1, "card": { "id": "wave-3", "suit": "wave", "rank": 3 } },
+        { "seat": 2, "card": { "id": "ember-3", "suit": "ember", "rank": 3 } },
+        { "seat": 0, "card": { "id": "wave-6", "suit": "wave", "rank": 6 } }
+      ],
+      "winner": 0,
+      "trump": "wave",
+      "nextTrump": "wave"
+    },
+    {
+      "cards": [
+        { "seat": 0, "card": { "id": "wave-2", "suit": "wave", "rank": 2 } },
+        { "seat": 1, "card": { "id": "wave-5", "suit": "wave", "rank": 5 } },
+        { "seat": 2, "card": { "id": "ember-2", "suit": "ember", "rank": 2 } }
+      ],
+      "winner": 1,
+      "trump": "wave",
+      "nextTrump": "wave"
+    }
+  ]
+}

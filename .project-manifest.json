@@ -35,6 +35,10 @@
       "path": "domain/public-view.js"
     },
     {
+      "id": "practice",
+      "path": "domain/practice.js"
+    },
+    {
       "id": "random",
       "path": "domain/random.js"
     },
@@ -105,6 +109,10 @@
     {
       "id": "ledger",
       "path": "ui/ledger.js"
+    },
+    {
+      "id": "practice-view",
+      "path": "ui/practice-view.js"
     },
     {
       "id": "record-file",
@@ -212,6 +220,27 @@
         "record-file",
         "review-control",
         "tricks"
+      ]
+    },
+    {
+      "id": "fourth-practice",
+      "name": "第四墩公开推演",
+      "entry": "ui/app.js",
+      "steps": [
+        "在前三墩完成且本席领出第四墩的公开帧启动分析",
+        "枚举满足历史跟色约束的相容分牌并比较合法起手",
+        "选择具体应对并查看可拆穿它的合法后续过程"
+      ],
+      "success": "区分公开可保、看清暗牌才可保和存在死局分牌，且推演不改变实际牌局",
+      "failure": "非第四墩领出帧、非法目标或无相容分牌时拒绝分析",
+      "verification": "npm run practice:check",
+      "module_ids": [
+        "practice",
+        "practice-view",
+        "legal-cards",
+        "winner",
+        "trump",
+        "replay"
       ]
     }
   ],

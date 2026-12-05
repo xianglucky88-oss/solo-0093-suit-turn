@@ -27,6 +27,10 @@
     {
       "workflow_id": "review",
       "command": "npm run demo"
+    },
+    {
+      "workflow_id": "fourth-practice",
+      "command": "npm run practice:check"
     }
   ]
 }

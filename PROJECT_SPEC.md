@@ -19,3 +19,4 @@
 | 赢牌换主 | 赢家成为新首攻，赢牌花色成为主色 | 无主色牌时从首门选赢家 | `domain/winner.js`、`domain/turn.js`、`domain/trump.js`、`domain/tricks.js` |
 | 两段结约 | 生成总分和并列排名 | 未完成的手局保持未结约，电脑契约保持隐藏 | `domain/summary.js`、`domain/scoring.js`、`domain/ranking.js`、`domain/public-view.js` |
 | 逐墩回顾 | 重建历史状态并按帧展示 | 非法出牌记录不被接受 | `domain/replay.js`、`ui/record-file.js`、`ui/review-control.js`、`domain/tricks.js` |
+| 第四墩练习推演 | 枚举相容分牌，比较三个合法起手的公开稳保、全知可保与死局分类，并生成所选应对的拆穿过程 | 非第四墩本席领出帧、目标非 0 至 3、无相容分牌或非法应对被拒绝；推演不修改实战状态 | `domain/practice.js`、`ui/practice-view.js`、`tools/practice.js`、`tools/practice-check.js` |

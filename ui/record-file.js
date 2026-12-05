@@ -11,6 +11,9 @@ export function saveRound(round) {
 export async function loadRound(file) {
   if (!file || file.size>12000) throw new Error('回顾文件过大或为空');
   const raw=JSON.parse(await file.text());
+  if (raw && Array.isArray(raw.history) && Array.isArray(raw.ownHand)) {
+    return { practiceInput: raw };
+  }
   const frames=validateRecord(raw);
   return { frames, raw };
 }
