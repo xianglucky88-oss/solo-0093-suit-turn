@@ -4,5 +4,25 @@
 <form id="commit"><label>牌种 <input id="seed" type="number" min="0" max="4294967295" value="718" required></label><label>前半赢墩 <input id="early" type="number" min="0" max="3" value="1" required></label><label>后半赢墩 <input id="late" type="number" min="0" max="3" value="1" required></label><button id="preview" type="button">看起手牌</button><button>锁约开局</button></form>
 <section class="felt"><div id="play" hidden><div class="turn"><output id="trump"></output><output id="turn"></output></div><div id="table"></div><p id="wins"></p></div><div id="hand" aria-label="你的手牌"></div></section>
 <details><summary>计分与跟色</summary><p>三席各有六张。首张指定跟色，手上有该色就必须跟。主色压过首色，其余牌不能赢。上一墩赢家领下一墩，其赢牌颜色成为新主色。前后三墩分别结约。赢一墩得一分，猜中该半局目标加四分，否则每差一墩扣两分。</p></details>
+<details><summary>换牌练习</summary>
+<p>从原牌组给 A、B、C 三个顺时针席位各摆两张手牌，再放两张公开架牌，八张牌互不重复。选好首攻席和开局主色后逐席手动下牌：打出一张自己的牌，或拿一张架牌打出并把一张手牌压回架位。押回的牌立刻可被同一墩的后手取走。两墩打完显示实际赢家。</p>
+<form id="practiceSetup" class="setup">
+<div id="practiceHands" class="slots"></div>
+<div id="practiceRack" class="slots"></div>
+<label>首攻席 <select id="practiceLeadSeat"></select></label>
+<label>开局主色 <select id="practiceTrumpSuit"></select></label>
+<button id="practiceStart" type="button">开局练习</button>
+<button id="practiceExample" type="button" class="quiet">填入验收局面</button>
+<button id="practiceRestart" type="button" class="quiet">按同一起手重开</button>
+</form>
+<section id="practiceBoard" class="felt practice" hidden>
+<div class="turn"><output id="practiceTurn"></output><output id="practiceTrump"></output></div>
+<ol id="practiceSeats" class="seats"></ol>
+<p id="practiceRackView"></p>
+<div id="practiceActions" class="actions"></div>
+<ol id="practiceHistory" class="practice-history"></ol>
+<ul id="practiceWinner" class="winner"></ul>
+</section>
+</details>
 <section class="past"><h2>逐墩记录</h2><ol id="history"></ol><ul id="scores"></ul><button id="save">存回顾</button><label>读回顾 <input id="file" type="file" accept=".json"></label><div id="review" hidden><label>检视出牌 <input id="slider" type="range" min="0" value="0"></label><output id="cursor"></output> <button id="closeReview">关闭回顾</button></div><p role="alert" id="error"></p></section>
 </main><script type="module" src="./ui/app.js"></script></body></html>

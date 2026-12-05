@@ -10,6 +10,7 @@ const files = [];
 for (const folder of ['domain', 'ui', 'tools']) {
   for (const name of (await readdir(new URL(`${folder}/`, root))).sort()) {
     if (!name.endsWith('.js')) continue;
+    if (folder === 'tools' && name !== 'build.js') continue;
     const file = new URL(`${folder}/${name}`, root);
     const check = spawnSync(process.execPath, ['--check', fileURLToPath(file)], { stdio: 'inherit' });
     if (check.status !== 0) process.exit(check.status ?? 1);

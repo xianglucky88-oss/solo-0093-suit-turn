@@ -9,15 +9,21 @@ import { showLedger } from './ledger.js';
 import { showFinish } from './finish-view.js';
 import { loadRound, saveRound } from './record-file.js';
 import { showReview } from './review-control.js';
+import { createPractice, applyPracticeAction } from '../domain/practice.js';
+import { choosePracticeAction } from '../domain/practice-bot.js';
+import { buildSetupForm, readSetup, fillExample } from './practice-setup.js';
+import { showPractice } from './practice-view.js';
 let round=null;
 let review=null;
 let revision=0;
+let practice=null;
 function paint() {
   ui.error.textContent='';
   const frame=review ? review.frames[review.index] : round?.table;
   ui.play.hidden=!frame;
   ui.save.disabled=!round;
   showReview(ui,review);
+  showPractice(ui,practice,{ onAction:practiceAction, onDelegate:delegatePractice });
   try {
     if (!frame) { ui.history.replaceChildren(); ui.scores.replaceChildren(); showHand(ui.hand,readCommit(ui).hand,[],()=>{}); return; }
     const view=publicView(frame);
@@ -28,6 +34,28 @@ function paint() {
     showFinish(ui,view);
   } catch (error) { ui.hand.replaceChildren(); ui.error.textContent=error.message; }
 }
+function practiceAction(action) {
+  try { revision++; practice=applyPracticeAction(practice,action); }
+  catch (error) { ui.error.textContent=error.message; }
+  paint();
+}
+function delegatePractice() {
+  const action=choosePracticeAction(practice);
+  if (!action) return;
+  practiceAction(action);
+}
+buildSetupForm();
+ui.practiceStart.onclick=()=>{
+  try { revision++; practice=createPractice(readSetup()); }
+  catch (error) { ui.error.textContent=error.message; }
+  paint();
+};
+ui.practiceRestart.onclick=()=>{
+  if (!practice) return;
+  revision++; practice=createPractice(practice.setup); paint();
+};
+ui.practiceExample.onclick=()=>{ fillExample(); paint(); };
+
 ui.seed.onchange=()=>{ if (!round&&!review) paint(); };
 ui.commit.onsubmit=event=>{ event.preventDefault(); try { const next=startRound(readCommit(ui)); revision++; round=next; review=null; paint(); } catch (error) { ui.error.textContent=error.message; } };
 ui.preview.onclick=()=>{ revision++; round=null; review=null; paint(); };

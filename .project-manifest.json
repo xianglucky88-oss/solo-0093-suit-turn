@@ -31,6 +31,14 @@
       "path": "domain/legal-cards.js"
     },
     {
+      "id": "practice-bot",
+      "path": "domain/practice-bot.js"
+    },
+    {
+      "id": "practice",
+      "path": "domain/practice.js"
+    },
+    {
       "id": "public-view",
       "path": "domain/public-view.js"
     },
@@ -105,6 +113,14 @@
     {
       "id": "ledger",
       "path": "ui/ledger.js"
+    },
+    {
+      "id": "practice-setup",
+      "path": "ui/practice-setup.js"
+    },
+    {
+      "id": "practice-view",
+      "path": "ui/practice-view.js"
     },
     {
       "id": "record-file",
@@ -213,6 +229,25 @@
         "review-control",
         "tricks"
       ]
+    },
+    {
+      "id": "practice",
+      "name": "换牌练习",
+      "entry": "ui/app.js",
+      "steps": [
+        "摆出三席手牌与两张架牌并选首攻席和开局主色",
+        "逐席手动打牌或以架牌换出自己的手牌",
+        "第二手可请电脑按稳赢优先规则代走"
+      ],
+      "success": "两墩用实际打出的牌判胜并显示实际赢家，可从同一起手重开",
+      "failure": "非法动作、重复牌与越界设置被拒绝且牌局不变",
+      "verification": "npm run demo",
+      "module_ids": [
+        "practice",
+        "practice-bot",
+        "practice-setup",
+        "practice-view"
+      ]
     }
   ],
   "complexity": {
@@ -221,7 +256,8 @@
       "合法跟色",
       "赢牌换主",
       "两段结约",
-      "逐墩回顾"
+      "逐墩回顾",
+      "公开架牌换手"
     ]
   }
 }
