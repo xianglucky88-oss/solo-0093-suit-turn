@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "kind": "offline-appeal",
+  "setup": {
+    "openingTrump": "wave",
+    "hands": [
+      [
+        "火一",
+        "火四",
+        "潮五",
+        "叶三",
+        "叶五",
+        "火五"
+      ],
+      [
+        "叶一",
+        "潮三",
+        "火二",
+        "火六",
+        "潮四",
+        "叶四"
+      ],
+      [
+        "潮二",
+        "火三",
+        "叶二",
+        "潮六",
+        "潮一",
+        "叶六"
+      ]
+    ],
+    "pledges": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "actions": [
+    {
+      "type": "play",
+      "seat": "A",
+      "card": "火一"
+    },
+    {
+      "type": "play",
+      "seat": "B",
+      "card": "叶一"
+    },
+    {
+      "type": "play",
+      "seat": "C",
+      "card": "潮二"
+    },
+    {
+      "type": "appeal",
+      "appeal": {
+        "trickIndex": 0,
+        "appellant": "A",
+        "respondent": "B",
+        "candidates": [
+          "火二",
+          "火六"
+        ]
+      }
+    },
+    {
+      "type": "play",
+      "seat": "C",
+      "card": "火三"
+    },
+    {
+      "type": "play",
+      "seat": "A",
+      "card": "火四"
+    },
+    {
+      "type": "play",
+      "seat": "B",
+      "card": "潮三"
+    },
+    {
+      "type": "appeal",
+      "appeal": {
+        "trickIndex": 1,
+        "appellant": "C",
+        "respondent": "B",
+        "candidates": [
+          "火二"
+        ]
+      }
+    },
+    {
+      "type": "play",
+      "seat": "B",
+      "card": "火二"
+    },
+    {
+      "type": "play",
+      "seat": "C",
+      "card": "叶二"
+    },
+    {
+      "type": "play",
+      "seat": "A",
+      "card": "潮五"
+    },
+    {
+      "type": "play",
+      "seat": "A",
+      "card": "叶三"
+    },
+    {
+      "type": "play",
+      "seat": "B",
+      "card": "火六"
+    },
+    {
+      "type": "play",
+      "seat": "C",
+      "card": "潮六"
+    },
+    {
+      "type": "play",
+      "seat": "C",
+      "card": "潮一"
+    },
+    {
+      "type": "play",
+      "seat": "A",
+      "card": "叶五"
+    },
+    {
+      "type": "play",
+      "seat": "B",
+      "card": "潮四"
+    },
+    {
+      "type": "play",
+      "seat": "B",
+      "card": "叶四"
+    },
+    {
+      "type": "play",
+      "seat": "C",
+      "card": "叶六"
+    },
+    {
+      "type": "play",
+      "seat": "A",
+      "card": "火五"
+    }
+  ]
+}
