@@ -5,4 +5,49 @@
 <section class="felt"><div id="play" hidden><div class="turn"><output id="trump"></output><output id="turn"></output></div><div id="table"></div><p id="wins"></p></div><div id="hand" aria-label="你的手牌"></div></section>
 <details><summary>计分与跟色</summary><p>三席各有六张。首张指定跟色，手上有该色就必须跟。主色压过首色，其余牌不能赢。上一墩赢家领下一墩，其赢牌颜色成为新主色。前后三墩分别结约。赢一墩得一分，猜中该半局目标加四分，否则每差一墩扣两分。</p></details>
 <section class="past"><h2>逐墩记录</h2><ol id="history"></ol><ul id="scores"></ul><button id="save">存回顾</button><label>读回顾 <input id="file" type="file" accept=".json"></label><div id="review" hidden><label>检视出牌 <input id="slider" type="range" min="0" value="0"></label><output id="cursor"></output> <button id="closeReview">关闭回顾</button></div><p role="alert" id="error"></p></section>
-</main><script type="module" src="./ui/app.js"></script></body></html>
+
+<section class="escrow" data-escrow>
+  <h2>寄墩赛（完整起手牌记分台）</h2>
+  <p class="hint">A、B、C 顺时针，A 先领。录入三席完整起手牌（牌名 JSON 数组，如 <code>["ember-1","wave-2"]</code>）、各席上/下半承诺、开局主色与各色最后领回墩号后开局。同一非主花色三张点数相连的墩成为寄存墩，无赢家、占一个墩位并保留原首攻与主色；其余墩照常判赢家并换主。寄存墩只可由更晚的普通胜墩领回，同色或点数奇偶相同才能使用该胜墩额度，每项须足额领走、不可拆用。</p>
+  <div class="escrow-form">
+    <label>A 席起手 <textarea data-hand="A" rows="2" cols="42"></textarea></label>
+    <label>B 席起手 <textarea data-hand="B" rows="2" cols="42"></textarea></label>
+    <label>C 席起手 <textarea data-hand="C" rows="2" cols="42"></textarea></label>
+    <label>A 席承诺（上 下）<input data-pledge="A" value="1 1"></label>
+    <label>B 席承诺（上 下）<input data-pledge="B" value="1 1"></label>
+    <label>C 席承诺（上 下）<input data-pledge="C" value="1 1"></label>
+    <label>开局主色
+      <select data-opening-trump><option value="ember">火</option><option value="wave" selected>潮</option><option value="leaf">叶</option></select>
+    </label>
+    <label>火色截止墩 <input data-deadline="ember" type="number" min="1" max="6" value="6"></label>
+    <label>潮色截止墩 <input data-deadline="wave" type="number" min="1" max="6" value="6"></label>
+    <label>叶色截止墩 <input data-deadline="leaf" type="number" min="1" max="6" value="6"></label>
+  </div>
+  <div class="escrow-actions">
+    <button type="button" data-escrow-start>开局记分</button>
+    <button type="button" data-escrow-reset>清空</button>
+    <button type="button" data-escrow-save disabled>存寄墩回顾</button>
+    <label>读寄墩回顾 <input type="file" data-escrow-file accept=".json"></label>
+  </div>
+  <div class="felt">
+    <div class="turn"><output data-escrow-trump></output><output data-escrow-turn></output></div>
+    <div id="escrow-table" data-escrow-table></div>
+    <div data-escrow-hands id="escrow-hands"></div>
+  </div>
+  <div class="past">
+    <h3>寄存与领回</h3>
+    <ul data-escrow-claims></ul>
+    <h3>逐墩记录</h3>
+    <ol data-escrow-history></ol>
+    <h3>分半成绩</h3>
+    <ul data-escrow-wins></ul>
+    <ul data-escrow-scores></ul>
+    <div data-escrow-review hidden>
+      <label>检视截点 <input type="range" data-escrow-slider min="0" value="0"></label>
+      <output data-escrow-cursor></output>
+      <button type="button" data-escrow-close-review>关闭回顾</button>
+    </div>
+    <p role="alert" data-escrow-error></p>
+  </div>
+</section>
+</main><script type="module" src="./ui/app.js"></script><script type="module" src="./ui/escrow/escrow-app.js"></script></body></html>
