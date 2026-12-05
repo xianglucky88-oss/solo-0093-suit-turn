@@ -2,6 +2,7 @@ import { legalCards } from './legal-cards.js';
 import { cardPower, winningPlay } from './winner.js';
 import { currentHalf } from './table-state.js';
 import { playCard } from './tricks.js';
+import { chooseMergePair, playMergePair } from './merge.js';
 export function chooseCard(table) {
   const { seat, trick, trump } = table;
   const cards = legalCards(table.hands[seat],trick);
@@ -16,11 +17,17 @@ export function chooseCard(table) {
   return trick.length === 2 && winning.length ? winning[0] : sorted.at(-1);
 }
 export function playBots(table) {
-  const ids = [];
+  const actions = [];
   while (!table.scores && table.seat !== 0) {
+    if (table.merge) {
+      const pair = chooseMergePair(table);
+      actions.push(pair);
+      table = playMergePair(table, pair);
+      continue;
+    }
     const { id } = chooseCard(table);
-    ids.push(id);
+    actions.push(id);
     table = playCard(table,id);
   }
-  return { table, ids };
+  return { table, actions };
 }

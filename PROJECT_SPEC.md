@@ -6,6 +6,8 @@
 
 指定牌种，先看手牌，再填前后三墩各能拿几墩并开局。每次从合法手牌出牌，两名电脑按座次行动。六墩后查看结约及座次排名，可以保存或读回 JSON 逐墩回顾。
 
+第二墩结束后插入一次并墩：第二墩赢家先把两张不同手牌按顺序放入第三、第四墩两列并确定两列首门；随后两席按顺时针各交一对有先后的牌。两列分别认首门，但配对必须使整份出牌的跟中列数达到手牌可实现最大值；两列首门相同且只有一张该色时，两种分配均合法。三席牌收齐后才结算，两列共用第二墩后的主色；第三墩计入上半局，第四墩计入下半局。第五墩只由第四墩赢家领打，并以其赢牌花色为主色。并墩的一对牌作为一次录像动作；新录像使用版本 2，旧版本 1 普通录像仍按逐张出牌读取。
+
 三席各持六张。每墩有首门必须跟色，主色优先，赢家首攻下一墩，其赢牌花色成为下一墩主色。契约前半和后半分别结算，实赢一墩得一分，达标加四分，否则每差一墩扣两分。同分并列。电脑暗牌与契约在结约前分别按可见规则保留。
 
 ## 运行结构
@@ -18,4 +20,5 @@
 | 合法跟色 | 持有首门时只能跟色，余下由电脑合法推进 | 拒绝打不存在或不符跟色的牌 | `domain/hands.js`、`domain/legal-cards.js`、`domain/tricks.js`、`domain/bot-turn.js` |
 | 赢牌换主 | 赢家成为新首攻，赢牌花色成为主色 | 无主色牌时从首门选赢家 | `domain/winner.js`、`domain/turn.js`、`domain/trump.js`、`domain/tricks.js` |
 | 两段结约 | 生成总分和并列排名 | 未完成的手局保持未结约，电脑契约保持隐藏 | `domain/summary.js`、`domain/scoring.js`、`domain/ranking.js`、`domain/public-view.js` |
-| 逐墩回顾 | 重建历史状态并按帧展示 | 非法出牌记录不被接受 | `domain/replay.js`、`ui/record-file.js`、`ui/review-control.js`、`domain/tricks.js` |
+| 并墩双列 | 第二墩后以有序两牌配对完成第三、第四墩，分别计入两半局 | 最大跟中列数之外的配对整次拒收，错误配对不扣牌、不留半动作 | `domain/merge.js`、`domain/moves.js`、`domain/replay.js`、`ui/merge-view.js`、`ui/app.js` |
+| 逐墩回顾 | 重建历史状态并按帧展示 | 非法出牌记录不被接受；版本 1 旧录像照常读取 | `domain/replay.js`、`ui/record-file.js`、`ui/review-control.js`、`domain/tricks.js` |

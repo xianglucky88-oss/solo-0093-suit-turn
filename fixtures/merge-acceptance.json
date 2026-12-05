@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "mode": "merge",
+  "seed": null,
+  "trump": "ember",
+  "goals": [1, 1],
+  "contracts": [[1, 1], [2, 2], [0, 1]],
+  "hands": [
+    ["leaf-1", "ember-5", "wave-2", "wave-4", "ember-4", "leaf-4"],
+    ["leaf-2", "ember-2", "wave-5", "ember-6", "leaf-5", "leaf-6"],
+    ["leaf-3", "ember-1", "wave-1", "wave-3", "wave-6", "ember-3"]
+  ],
+  "moves": [
+    "leaf-1",
+    "leaf-2",
+    "leaf-3",
+    "ember-1",
+    "ember-5",
+    "ember-2",
+    ["wave-2", "wave-4"],
+    ["wave-5", "ember-6"],
+    ["wave-1", "wave-6"],
+    "leaf-5",
+    "ember-3",
+    "leaf-4",
+    "wave-3",
+    "ember-4",
+    "leaf-6"
+  ]
+}

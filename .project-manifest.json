@@ -31,6 +31,14 @@
       "path": "domain/legal-cards.js"
     },
     {
+      "id": "merge",
+      "path": "domain/merge.js"
+    },
+    {
+      "id": "moves",
+      "path": "domain/moves.js"
+    },
+    {
       "id": "public-view",
       "path": "domain/public-view.js"
     },
@@ -107,6 +115,10 @@
       "path": "ui/ledger.js"
     },
     {
+      "id": "merge-view",
+      "path": "ui/merge-view.js"
+    },
+    {
       "id": "record-file",
       "path": "ui/record-file.js"
     },
@@ -158,6 +170,28 @@
         "legal-cards",
         "tricks",
         "bot-turn"
+      ]
+    },
+    {
+      "id": "merge",
+      "name": "并墩双列",
+      "entry": "ui/app.js",
+      "steps": [
+        "第二墩赢家以有序两张牌建立第三、第四墩首门",
+        "其余两席按顺时针提交满足最大跟中列数的配对",
+        "收齐后分别结算两列并由第四墩赢家领第五墩"
+      ],
+      "success": "验收牌局得分为 [10,-2,4]，替代配对与原子拒收均符合规则",
+      "failure": "非法配对被整次拒收且不扣手牌、不留半次动作",
+      "verification": "npm run merge-check",
+      "module_ids": [
+        "merge",
+        "moves",
+        "bot-turn",
+        "replay",
+        "merge-view",
+        "app",
+        "record-file"
       ]
     },
     {

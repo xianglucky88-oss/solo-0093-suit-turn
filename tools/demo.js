@@ -11,6 +11,7 @@ import { winningPlay } from '../domain/winner.js';
 import { scoreContracts } from '../domain/scoring.js';
 import { replay, validateRecord } from '../domain/replay.js';
 import { publicView } from '../domain/public-view.js';
+import './merge-check.js';
 const seed=718, goals=[1,1];
 const start=createTable(seed,goals);
 function playFull() {
@@ -33,6 +34,7 @@ const checks={
   review() {const {table,moves}=playFull();assert.deepEqual(replay(seed,goals,moves).at(-1),table); return moves.length;},
   privateView() {assert(!Object.hasOwn(publicView(start),'hands'));assert.equal(publicView(start).revealedGoals,null); assert(publicView(playFull().table).revealedGoals); return '结约前隐藏另外两席的牌与契约';},
   rejected() {assert.throws(()=>playCard(start,'wrong'));assert.throws(()=>validateRecord({version:1,seed,goals,moves:['wrong']}));return '非法出牌拒绝';},
+  merge() { return '并墩完整验收、替代分配、原子拒收、电脑选对与旧录像兼容已在上方断言通过'; },
 };
 const requested=process.argv[2];
 if(requested&&!Object.hasOwn(checks,requested)) throw new Error('没有该演示');

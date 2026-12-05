@@ -1,12 +1,13 @@
 import { ui } from './elements.js';
 import { readCommit } from './commit.js';
-import { startRound, playerMove } from './round.js';
+import { startRound, playerMove, playerMerge } from './round.js';
 import { publicView } from '../domain/public-view.js';
 import { legalCards } from '../domain/legal-cards.js';
 import { showHand } from './hand-view.js';
 import { showTable } from './table-view.js';
 import { showLedger } from './ledger.js';
 import { showFinish } from './finish-view.js';
+import { showMerge } from './merge-view.js';
 import { loadRound, saveRound } from './record-file.js';
 import { showReview } from './review-control.js';
 let round=null;
@@ -19,10 +20,34 @@ function paint() {
   ui.save.disabled=!round;
   showReview(ui,review);
   try {
-    if (!frame) { ui.history.replaceChildren(); ui.scores.replaceChildren(); showHand(ui.hand,readCommit(ui).hand,[],()=>{}); return; }
+    if (!frame) { ui.history.replaceChildren(); ui.scores.replaceChildren(); ui.merge.hidden=true; ui.merge.replaceChildren(); showHand(ui.hand,readCommit(ui).hand,[],()=>{}); return; }
     const view=publicView(frame);
-    const legal=!review && !frame.scores ? legalCards(view.ownCards,frame.trick).map(card=>card.id) : [];
-    showHand(ui.hand,view.ownCards,legal,id=>{ revision++; round=playerMove(round,id); paint(); });
+    showMerge(ui.merge, frame, {
+      interactive: !review,
+      onPair: pair => {
+        try {
+          revision++;
+          round=playerMerge(round,pair);
+          paint();
+        } catch (error) {
+          ui.error.textContent=error.message;
+        }
+      },
+    });
+    if (frame.merge) {
+      showHand(ui.hand, [], [], () => {});
+    } else {
+      const legal=!review && !frame.scores ? legalCards(view.ownCards,frame.trick).map(card=>card.id) : [];
+      showHand(ui.hand,view.ownCards,legal,id=>{
+        try {
+          revision++;
+          round=playerMove(round,id);
+          paint();
+        } catch (error) {
+          ui.error.textContent=error.message;
+        }
+      });
+    }
     showTable(ui,view);
     showLedger(ui,view);
     showFinish(ui,view);

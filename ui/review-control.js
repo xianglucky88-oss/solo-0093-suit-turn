@@ -3,5 +3,5 @@ export function showReview(ui, review) {
   if (!review) return;
   ui.slider.max=review.frames.length-1;
   ui.slider.value=review.index;
-  ui.cursor.textContent=`${review.index} / ${ui.slider.max} 张`;
+  ui.cursor.textContent=`${review.index} / ${ui.slider.max} 帧`;
 }
