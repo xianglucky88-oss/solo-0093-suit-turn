@@ -1,4 +1,6 @@
 import { validateRecord } from '../domain/replay.js';
+import { resolveDualLedger, isDualLedgerRecord } from '../domain/dual-ledger.js';
+
 export function saveRound(round) {
   const { seed,goals,moves }=round;
   const blob=new Blob([JSON.stringify({version:1,seed,goals,moves},null,2)],{type:'application/json'});
@@ -9,8 +11,18 @@ export function saveRound(round) {
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 export async function loadRound(file) {
-  if (!file || file.size>12000) throw new Error('回顾文件过大或为空');
+  if (!file || file.size>262144) throw new Error('回顾文件过大或为空');
   const raw=JSON.parse(await file.text());
+  if (isDualLedgerRecord(raw)) {
+    const resolution=resolveDualLedger(raw);
+    return {
+      kind:'dual',
+      raw,
+      resolution,
+      frames:resolution.frames,
+      index:resolution.frames.length ? resolution.frames.length-1 : 0,
+    };
+  }
   const frames=validateRecord(raw);
-  return { frames, raw };
+  return { kind:'normal', raw, frames, index:frames.length-1 };
 }

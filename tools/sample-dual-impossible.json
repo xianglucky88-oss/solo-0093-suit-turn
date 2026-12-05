@@ -1,0 +1,154 @@
+{
+  "version": 2,
+  "kind": "dual-mark-ledger",
+  "openingTrump": "wave",
+  "contracts": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "hands": [
+    [
+      "ember-3",
+      "leaf-2",
+      "leaf-3",
+      "leaf-4",
+      "leaf-5",
+      "wave-2"
+    ],
+    [
+      "wave-3",
+      "ember-2",
+      "wave-5",
+      "ember-5",
+      "leaf-1",
+      "wave-1"
+    ],
+    [
+      "ember-6",
+      "ember-1",
+      "wave-6",
+      "leaf-6",
+      "ember-4",
+      "wave-4"
+    ]
+  ],
+  "marks": {
+    "ember-2": "wave",
+    "wave-4": "leaf",
+    "leaf-3": "ember",
+    "ember-5": "leaf",
+    "wave-1": "ember",
+    "leaf-6": "wave"
+  },
+  "plays": [
+    {
+      "card": "ember-3",
+      "report": "ember"
+    },
+    {
+      "card": "ember-2",
+      "report": "ember"
+    },
+    {
+      "card": "ember-6",
+      "report": "ember"
+    },
+    {
+      "card": "ember-1",
+      "report": "ember"
+    },
+    {
+      "card": "leaf-3",
+      "report": "ember"
+    },
+    {
+      "card": "ember-5",
+      "report": "ember"
+    },
+    {
+      "card": "wave-3",
+      "report": "wave"
+    },
+    {
+      "card": "wave-6",
+      "report": "wave"
+    },
+    {
+      "card": "wave-2",
+      "report": "wave"
+    },
+    {
+      "card": "leaf-6",
+      "report": "leaf"
+    },
+    {
+      "card": "leaf-2",
+      "report": "leaf"
+    },
+    {
+      "card": "leaf-1",
+      "report": "leaf"
+    },
+    {
+      "card": "ember-4",
+      "report": "ember"
+    },
+    {
+      "card": "leaf-4",
+      "report": "leaf"
+    },
+    {
+      "card": "wave-1",
+      "report": "ember"
+    },
+    {
+      "card": "wave-4",
+      "report": "wave"
+    },
+    {
+      "card": "leaf-5",
+      "report": "leaf"
+    },
+    {
+      "card": "wave-5",
+      "report": "wave"
+    }
+  ],
+  "tricks": [
+    {
+      "winner": 0,
+      "nextTrump": "ember"
+    },
+    {
+      "winner": 1,
+      "nextTrump": "leaf"
+    },
+    {
+      "winner": 2,
+      "nextTrump": "wave"
+    },
+    {
+      "winner": 2,
+      "nextTrump": "wave"
+    },
+    {
+      "winner": 2,
+      "nextTrump": "ember"
+    },
+    {
+      "winner": 1,
+      "nextTrump": "wave"
+    }
+  ],
+  "note": "首墩实际赢家为 C 席（2），简记误写为玩家席（0）"
+}

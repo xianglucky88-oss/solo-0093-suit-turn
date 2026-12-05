@@ -9,11 +9,17 @@ import { showLedger } from './ledger.js';
 import { showFinish } from './finish-view.js';
 import { loadRound, saveRound } from './record-file.js';
 import { showReview } from './review-control.js';
+import { showDualReview } from './dual-review.js';
 let round=null;
 let review=null;
 let revision=0;
 function paint() {
   ui.error.textContent='';
+  if (review?.kind === 'dual') {
+    ui.save.disabled=!round;
+    showDualReview(ui,review);
+    return;
+  }
   const frame=review ? review.frames[review.index] : round?.table;
   ui.play.hidden=!frame;
   ui.save.disabled=!round;
@@ -37,7 +43,7 @@ ui.file.onchange=async()=>{
   if (!file) return;
   ui.file.value='';
   const token=++revision;
-  try { const imported=await loadRound(file); if (token!==revision) return; review={...imported,index:imported.frames.length-1}; paint(); }
+  try { const imported=await loadRound(file); if (token!==revision) return; review=imported; paint(); }
   catch (error) { if (token===revision) ui.error.textContent=error.message; }
 };
 ui.slider.oninput=()=>{ review.index=Number(ui.slider.value); paint(); };

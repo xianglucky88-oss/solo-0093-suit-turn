@@ -9,6 +9,9 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "dual-demo": "node tools/dual-demo.js",
+    "dual-review": "node tools/dual-review.js",
+    "test": "node --test test/*.test.js"
   }
 }

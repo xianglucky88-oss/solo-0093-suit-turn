@@ -23,6 +23,14 @@
       "path": "domain/deck.js"
     },
     {
+      "id": "dual-ledger",
+      "path": "domain/dual-ledger.js"
+    },
+    {
+      "id": "dual-mark-compat",
+      "path": "domain/dual-mark.js"
+    },
+    {
       "id": "hands",
       "path": "domain/hands.js"
     },
@@ -113,6 +121,10 @@
     {
       "id": "review-control",
       "path": "ui/review-control.js"
+    },
+    {
+      "id": "dual-review",
+      "path": "ui/dual-review.js"
     },
     {
       "id": "round",
@@ -213,6 +225,30 @@
         "review-control",
         "tricks"
       ]
+    },
+    {
+      "id": "dual-ledger-review",
+      "name": "双印记简记回顾",
+      "entry": "ui/app.js",
+      "steps": [
+        "读入含三席起手牌、第二印记、顺序出牌和墩记的双印记简记",
+        "枚举漏报色并校验跟报领色、席位轮转、判墩、换主和已记录结果",
+        "唯一补记时逐帧重播并显示补出花色，完整六墩按原承诺计分",
+        "多解时定位最早不确定报色与可行选择；无解时定位首次矛盾位置",
+        "原有 version 1 普通赛记录继续按原回顾规则打开"
+      ],
+      "success": "三套样例分别得到 unique、ambiguous、impossible，且普通回顾与全部测试通过",
+      "failure": "坏 JSON、非法印记、越席、重复实体牌、虚假报色或墩记均在对应位置被识别",
+      "verification": "npm run dual-demo && npm test",
+      "module_ids": [
+        "dual-ledger",
+        "dual-review",
+        "record-file",
+        "review-control",
+        "replay",
+        "scoring",
+        "ranking"
+      ]
     }
   ],
   "complexity": {
@@ -221,7 +257,8 @@
       "合法跟色",
       "赢牌换主",
       "两段结约",
-      "逐墩回顾"
+      "逐墩回顾",
+      "双印记补记枚举与首错定位"
     ]
   }
 }

@@ -27,6 +27,14 @@
     {
       "workflow_id": "review",
       "command": "npm run demo"
+    },
+    {
+      "workflow_id": "dual-ledger-review",
+      "command": "npm run dual-demo"
+    },
+    {
+      "workflow_id": "dual-ledger-tests",
+      "command": "npm test"
     }
   ]
 }
