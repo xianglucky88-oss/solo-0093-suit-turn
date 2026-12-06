@@ -6,6 +6,8 @@ export function replay(seed,goals,moves) {
   return frames;
 }
 export function validateRecord(value) {
-  if (value?.version !== 1 || !Array.isArray(value.moves) || value.moves.length > 18) throw new Error('回顾文件格式有误');
+  if ((value?.version !== 1 && value?.version !== 2) || !Array.isArray(value.moves) || value.moves.length > 18) {
+    throw new Error('回顾文件格式有误');
+  }
   return replay(value.seed,value.goals,value.moves);
 }

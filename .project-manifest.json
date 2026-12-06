@@ -7,8 +7,24 @@
       "path": "domain/bot-contract.js"
     },
     {
+      "id": "bot-exchange",
+      "path": "domain/bot-exchange.js"
+    },
+    {
       "id": "bot-turn",
       "path": "domain/bot-turn.js"
+    },
+    {
+      "id": "cell-scoring",
+      "path": "domain/cell-scoring.js"
+    },
+    {
+      "id": "cell-exchange",
+      "path": "domain/cell-exchange.js"
+    },
+    {
+      "id": "cells",
+      "path": "domain/cells.js"
     },
     {
       "id": "contract",
@@ -21,6 +37,10 @@
     {
       "id": "deck",
       "path": "domain/deck.js"
+    },
+    {
+      "id": "exchange",
+      "path": "domain/exchange.js"
     },
     {
       "id": "hands",
@@ -41,6 +61,10 @@
     {
       "id": "ranking",
       "path": "domain/ranking.js"
+    },
+    {
+      "id": "redemption",
+      "path": "domain/redemption.js"
     },
     {
       "id": "replay",
@@ -95,6 +119,14 @@
       "path": "ui/elements.js"
     },
     {
+      "id": "exchange-draft",
+      "path": "ui/exchange-draft.js"
+    },
+    {
+      "id": "exchange-view",
+      "path": "ui/exchange-view.js"
+    },
+    {
       "id": "finish-view",
       "path": "ui/finish-view.js"
     },
@@ -113,6 +145,10 @@
     {
       "id": "review-control",
       "path": "ui/review-control.js"
+    },
+    {
+      "id": "settlement-view",
+      "path": "ui/settlement-view.js"
     },
     {
       "id": "round",
@@ -197,6 +233,29 @@
       ]
     },
     {
+      "id": "cell-exchange",
+      "name": "半场换格与格约兑现",
+      "entry": "ui/app.js",
+      "steps": [
+        "第三墩后锁定上半场并生成三席密封格报价",
+        "按同格、双方席位与报价一致、同格一份、每席不超过三格选择最优组合",
+        "下半场按最大匹配兑现限定或通用格，并核对墩次与分数"
+      ],
+      "success": "成交报价、每格归属、兑现墩次和各席实际分数均可核对",
+      "failure": "不一致报价不配签；非法报告被拒绝；未确认交换不能进入下半场",
+      "verification": "npm test && npm run demo",
+      "module_ids": [
+        "cells",
+        "exchange",
+        "bot-exchange",
+        "redemption",
+        "cell-scoring",
+        "exchange-draft",
+        "exchange-view",
+        "settlement-view"
+      ]
+    },
+    {
       "id": "review",
       "name": "逐墩回顾",
       "entry": "ui/app.js",
@@ -221,6 +280,8 @@
       "合法跟色",
       "赢牌换主",
       "两段结约",
+      "半场换格",
+      "格约兑现",
       "逐墩回顾"
     ]
   }
